@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Articles | Sanmay Anand</title>
+<meta name="description" content="Articles by Sanmay Anand on machine learning, AI infrastructure and the systems behind them.">
+<meta name="theme-color" content="#170a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='25' fill='%23ff5b22'/%3E%3Cpath d='M32 20 14 13l12-1 6-9 6 9 12 1z' fill='%23c6dd4b'/%3E%3Cpath d='M4 52 60 22' stroke='%23170a12' stroke-width='5'/%3E%3C/svg%3E">
+<!-- Vercel Web Analytics (static-site version of @vercel/analytics) -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  document.documentElement.className = 'js';
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="fonts/dela-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/stix-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/zen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/articles.js"></script>
+<script defer src="js/site.js" onerror="document.documentElement.classList.remove('js','intro')"></script>
+</head>
+<body>
+
+<div id="page">
+<span class="progress" id="progress" aria-hidden="true"></span>
+<header class="nav" id="nav">
+  <a class="nav-name" href="index.html#top">Sanmay<i>.</i></a>
+  <div class="nav-bar">
+    <nav id="menu" aria-label="Sections">
+      <span class="mark" id="mark" aria-hidden="true"></span>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#works">Works</a>
+      <a href="index.html#lab">ML lab</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#game">Game</a>
+      <a class="menu-only on" aria-current="page" href="articles.html">Articles</a>
+    </nav>
+    <button class="cv" data-open-resume>Résumé</button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+  <a class="nav-articles on" aria-current="page" href="articles.html">Articles</a>
+</header>
+
+<main>
+  <section class="articles" id="top" data-tone="hot">
+    <div class="wrap">
+      <h1 data-slice>Articles</h1>
+      <!-- Filled in by js/articles.js. Add new articles there. -->
+      <div class="sheet" id="list" data-tone="pale"><noscript>This list needs JavaScript.</noscript></div>
+    </div>
+  </section>
+</main>
+<footer class="foot" data-tone="dark"><div class="wrap"><a href="index.html#top">Back to the portfolio</a><a href="index.html#contact">Get in touch</a><span>© 2026 Sanmay Anand</span></div></footer>
+</div>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><svg width="30" height="46" viewBox="0 0 30 46"><path d="M15 1C20 11 24 20 24 30l-6 3v11h-6V33l-6-3C6 20 10 11 15 1z"/><path class="edge" d="M15 1v32"/></svg></div>
+<div class="cursor-label" id="cursorLabel" aria-hidden="true"></div>
+<div class="modal-overlay" id="resumeOverlay" role="dialog" aria-modal="true" aria-label="Résumé">
+  <div class="modal">
+    <div class="modal-head">
+      <span>Sanmay_Anand_Resume.pdf</span>
+      <div class="modal-actions">
+        <a class="btn small" href="Sanmay_Anand_Resume.pdf" target="_blank" rel="noopener">Open</a>
+        <a class="btn small" href="Sanmay_Anand_Resume.pdf" download="Sanmay_Anand_Resume.pdf">Download</a>
+        <button class="btn small" id="resumeClose">Close</button>
+      </div>
+    </div>
+    <div class="modal-body"><iframe id="resumeFrame" title="Résumé preview"></iframe></div>
+  </div>
+</div>
+</body>
+</html>
