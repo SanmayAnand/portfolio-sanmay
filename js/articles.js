@@ -30,7 +30,9 @@ const ARTICLES = [
   const NS = 'http://www.w3.org/2000/svg', arrow = () => { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', '0 0 48 20'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M3 11c13-3 27-2 41-1M34 3c3 3 6 5 10 7-4 2-7 4-9 8'); s.append(p); return s; };
   const picture = (a, thumb) => {
     if (!a.image && !a.diagram) return null; const fig = el('figure', thumb ? 'pic thumb' : 'pic'); if (thumb) fig.setAttribute('aria-hidden', 'true');
-    if (a.image) { const im = el('img'); im.src = a.image; im.alt = thumb ? '' : a.caption || ''; fig.append(im); return fig; }
+    if (a.image) { const im = el('img'); im.src = a.image; im.alt = thumb ? '' : a.caption || a.title; fig.append(im);
+      if (!thumb) im.addEventListener('load', () => fig.parentNode.classList.toggle('tall', im.naturalHeight > im.naturalWidth * .9)); // tall pictures sit beside the text
+      return fig; }
     const flow = el('ol', 'flow', ...a.diagram.map((t, i) => { const li = el('li', '', el('span', '', t)); if (i) li.prepend(arrow()); return li; })); flow.style.setProperty('--n', a.diagram.length);
     const draw = el('div', 'draw'); if (a.caption) draw.append(el('figcaption', '', a.caption)); draw.append(flow); fig.append(draw); return fig;
   };
