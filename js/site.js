@@ -133,9 +133,9 @@ App.ribbon = ribbon;
     const bit = (cls, color, frames, ms, easing) => { const i = document.createElement('i'); i.className = cls; i.style.background = color; box.append(i); return i.animate(frames, { duration: ms, easing, fill: 'both' }); };
     const r = `rotate(${a}rad)`;
     bit('cut', edge, [{ transform: r + ' scale(0,1)' }, { transform: r + ' scale(1,1)', offset: .35 }, { transform: r + ' scale(1.1,0)' }], 300, 'ease-out');
-    const drops = Array.from({ length: 8 }, (_, i) => {
-      const side = i % 2 ? 1 : -1, d = a + side * (Math.PI / 2 + (Math.random() - .5) * 1.7), far = 24 + Math.random() * 34, s = .5 + Math.random() * .8, dx = Math.cos(d) * far, dy = Math.sin(d) * far, spin = `rotate(${d}rad)`;
-      return bit('drop', i % 4 === 3 ? edge : tone, [{ transform: `translate(0,0) ${spin} scale(${s * 1.7},${s * .7})`, easing: OUT }, { transform: `translate(${dx}px,${dy}px) ${spin} scale(${s})`, offset: .55, easing: 'ease-in' }, { transform: `translate(${dx * 1.15}px,${dy + 26}px) scale(0)` }], 460 + Math.random() * 160, 'linear');
+    const drops = Array.from({ length: 5 }, (_, i) => {
+      const side = i % 2 ? 1 : -1, d = a + side * (Math.PI / 2 + (Math.random() - .5) * 1.7), far = 20 + Math.random() * 22, s = .45 + Math.random() * .5, dx = Math.cos(d) * far, dy = Math.sin(d) * far, spin = `rotate(${d}rad)`;
+      return bit('drop', i === 3 ? edge : tone, [{ transform: `translate(0,0) ${spin} scale(${s * 1.7},${s * .7})`, easing: OUT }, { transform: `translate(${dx}px,${dy}px) ${spin} scale(${s})`, offset: .55, easing: 'ease-in' }, { transform: `translate(${dx * 1.15}px,${dy + 18}px) scale(0)` }], 460 + Math.random() * 160, 'linear');
     });
     Promise.allSettled(drops.map(d => d.finished)).then(() => { box.remove(); live--; });
   };
