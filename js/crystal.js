@@ -44,21 +44,21 @@ window.Crystal = (() => {
     vec3 n=normalize(vN);float back=step(n.z,0.);
     vec3 d=reflect(vec3(0,0,-1),n+vP*.16);
     if(back>.5)d=refract(vec3(0,0,-1),-n,.66)+vP*.35;
-    vec3 ca=vec3(.075,-.05,.04)*(1.+uK);
+    vec3 ca=vec3(.035,-.022,.02)*(1.+uK*2.);
     vec3 l=vec3(room(normalize(d+ca)),room(normalize(d)),room(normalize(d-ca)));
     float rim=pow(1.-abs(n.z),2.5);
     vec3 tint=mix(vec3(1.,.27,.05),vec3(1.,.55,.16),vR);
     tint=mix(tint,vec3(.62,.86,.22),vLeaf);
-    vec3 col=l*mix(vec3(1.),tint,.74)*(back>.5?.34:.70);
-    col+=tint*(.13+.42*rim)*(back>.5?.75:1.);
+    vec3 col=l*mix(vec3(1.),tint,.8)*(back>.5?.13:.72);
+    col+=tint*(.17+.5*rim)*(back>.5?.35:1.);
     float e=min(vB.x,min(vB.y,vB.z));float w=fwidth(e);
-    col+=mix(tint,vec3(1.),.5)*(1.-smoothstep(0.,w*1.4,e))*.30;
+    col+=mix(tint,vec3(1.),.5)*(1.-smoothstep(0.,w*1.3,e))*(back>.5?.05:.26);
     o=vec4(col*vFade*uDim,1.);
   }`;
 
   function mesh() {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const S = 11, R = 6, rows = [];
+    const S = 9, R = 5, rows = [];
     const at = (v, u) => {
       const y = Math.cos(v), r = Math.sin(v), lobe = 1 + .07 * Math.cos(4 * u) * r;
       let Y = y * .78; if (y > 0) Y -= .24 * Math.exp(-r * r / .16);
@@ -66,7 +66,7 @@ window.Crystal = (() => {
     };
     for (let i = 1; i < R; i++) {
       const row = [];
-      for (let j = 0; j < S; j++) row.push(at(Math.PI * i / R + (rnd() - .5) * .16, (j + (i % 2) * .5 + (rnd() - .5) * .3) / S * 6.28318));
+      for (let j = 0; j < S; j++) row.push(at(Math.PI * i / R + (rnd() - .5) * .07, (j + (i % 2) * .5 + (rnd() - .5) * .12) / S * 6.28318));
       rows.push(row);
     }
     const top = at(0.0001, 0), bot = at(3.1415, 0), T = [];
@@ -157,11 +157,11 @@ window.Crystal = (() => {
       const h = Math.min(left, 1 / 120); st.ev += ((goal - st.e) * 70 - st.ev * 9) * h; st.e += st.ev * h;
     }
     st.spin += (0 - st.spin) * f(1.6);
-    st.yaw += dt * (.28 + st.spin + st.k * 1.6);
-    st.rx += (.28 - st.my * .55 - st.rx) * f(5); st.ry += (st.mx * .8 - st.ry) * f(5);
+    st.yaw += dt * (.17 + st.spin + st.k * .7); // one turn every 37 seconds
+    st.rx += (.28 - st.my * .3 - st.rx) * f(2.5); st.ry += (st.mx * .45 - st.ry) * f(2.5);
     draw();
     if (dt > .024) { if (++slow > 40 && dpr > .8) { dpr = Math.max(.75, dpr * .8); slow = 0; size(); } } // step resolution down on weak GPUs
     else if (slow > 0) slow -= .5;
   }
-  return { init, tick, place, st, hit(p) { st.ev += p; st.spin += p * .5; } };
+  return { init, tick, place, st, hit(p) { st.ev += p; st.spin += p * .05; } };
 })();

@@ -1,4 +1,5 @@
-// The last screen: slice fruit, dodge bombs. Canvas 2D with pre-rendered sprites.
+// Player against model: slice fruit while a small model learns what gives you trouble and throws more of it.
+// Canvas 2D with pre-rendered sprites.
 (() => {
   const { $, $$, tickers, clamp, ribbon } = App, sec = $('#game'), cv = $('#gameCanvas'), g = cv.getContext('2d');
   const TAU = Math.PI * 2, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pickOne = a => a[Math.random() * a.length | 0];
@@ -36,29 +37,64 @@
   const tone = (f0, f1, len, vol, type = 'sine', at = 0) => { if (!ac || muted) return; const o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); a.gain.setValueAtTime(vol, t); a.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + len); };
 
   let W = 1, Hh = 1, U = 100, dpr = 1, state = 'menu', things = [], halves = [], drops = [], splats = [], pops = [], sparks = [];
-  let score = 0, best = 0, lives = 3, next = 0, clock = 0, shake = 0, flash = 0, slowmo = 0, frenzy = 0, combo = 0, comboT = 0, comboX = 0, comboY = 0, pts = [], swishT = 0, menuT = 0, shown = false, lastSwipe = 0;
+  let score = 0, best = 0, lives = 3, next = 0, clock = 0, shake = 0, flash = 0, slowmo = 0, combo = 0, comboT = 0, comboX = 0, comboY = 0, pts = [], swishT = 0, menuT = 0, shown = false, lastSwipe = 0;
   try { best = +localStorage.getItem('slice-best') || 0; } catch {}
   $('#best').textContent = best;
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.75); W = sec.clientWidth; Hh = sec.clientHeight; cv.width = W * dpr; cv.height = Hh * dpr; U = clamp(Math.min(W, Hh) * .088, 40, 82); if (state !== 'play') menu(); };
-  const grav = () => Hh * 1.05;
+  const pace = () => clamp(clock / 100);                       // 0 at the start, 1 after 100 seconds
+  const grav = () => Hh * (.58 + pace() * .62);                // slow, floaty throws that speed up little by little
+
+  /* ---- the model ----
+     Online linear regression, updated after every fruit. It predicts how much trouble a throw will be
+     (0 = sliced at once, 1 = missed) from which fruit it is, how far it is from the blade, how many others are
+     in the air, how low it peaks, and whether the hand was already moving. Before each throw it scores a
+     handful of possible throws and picks a hard one, so where the fruit goes keeps changing. */
+  const NK = KINDS.length, NF = NK + 5, laneX = l => W * (.12 + l * .19);
+  const newBrain = () => ({ w: new Float64Array(NF), bias: .4, log: [] });
+  let brain = newBrain(), lastLane = -1, handV = 0, told = false;
+  const feats = c => { const v = new Float64Array(NF), far = Math.abs(laneX(c.lane) - (lastBlade ?? W / 2)) / W; v[c.kind] = 1; v[NK] = far; v[NK + 1] = Math.min(c.crowd, 4) / 4; v[NK + 2] = c.low ? 1 : 0; v[NK + 3] = handV < .15 ? 1 : 0; v[NK + 4] = c.lane === 0 || c.lane === 4 ? 1 : 0; return v; };
+  const predict = v => v.reduce((s, a, i) => s + a * brain.w[i], brain.bias);
+  function learn(t, y) { if (!t.v) return; const e = y - predict(t.v); brain.bias += .06 * e; t.v.forEach((a, i) => brain.w[i] += .2 * e * a); brain.log.push({ v: t.v, y, secs: t.age }); }
+  let lastBlade = null;
   function menu() { things = [{ k: KINDS[0], x: W / 2, y: Hh * .63, vx: 0, vy: 0, a: 0, va: .4, r: U * 1.75, menu: true }]; }
   new ResizeObserver(size).observe(sec);
   new IntersectionObserver(([e]) => { shown = e.intersectionRatio > .45; }, { threshold: [0, .45, .9] }).observe(sec);
 
-  function throwOne(bomb, i, n) {
-    const x = clamp(W * (.5 + (n > 1 ? (i / (n - 1) - .5) * .6 : 0) + rnd(-.13, .13)), U, W - U), gold = !bomb && frenzy <= 0 && clock > 9 && Math.random() < .045, k = bomb ? null : gold ? CRYSTAL : pickOne(KINDS);
-    const g0 = grav(), h = Hh * rnd(.58, .86), vy = -Math.sqrt(2 * g0 * h), T = 2 * -vy / g0, to = clamp(W * rnd(.2, .8), U, W - U);
-    things.push({ k, bomb, x, y: Hh + U * 1.2, vx: (to - x) / T * .8, vy, a: rnd(TAU), va: rnd(-3, 3), r: U * (bomb ? 1.02 : k.s) });
+  function toss(c, { bomb = false, gold = false } = {}) {
+    const k = bomb ? null : gold ? CRYSTAL : KINDS[c.kind], g0 = grav(), h = Hh * (c.low ? rnd(.42, .52) : rnd(.6, .84)), vy = -Math.sqrt(2 * g0 * h), up = -vy / g0, apex = clamp(laneX(c.lane) + rnd(-.05, .05) * W, U, W - U), x = clamp(apex + rnd(-.16, .16) * W, U, W - U);
+    const t = { k, bomb, x, y: Hh + U * 1.2, vx: (apex - x) / up, vy, a: rnd(TAU), va: rnd(-2, 2), r: U * (bomb ? 1.02 : k.s), span: up * 2, age: 0 }; if (!bomb && !gold) t.v = feats(c); things.push(t); if (!bomb) lastLane = c.lane;
+  }
+  const option = crowd => { let lane; do lane = Math.random() * 5 | 0; while (lane === lastLane); return { lane, kind: Math.random() * NK | 0, low: Math.random() < .12 + pace() * .3, crowd }; }; // never the same place twice running
+  function choose() { // random for the first few so it has something to learn from, then the hardest of several
+    const crowd = things.filter(t => !t.bomb).length, n = brain.log.length < 8 || Math.random() < .2 ? 1 : 5 + Math.round(pace() * 5); let best, bs = -9;
+    for (let i = 0; i < n; i++) { const c = option(crowd), s = predict(feats(c)); if (s > bs) { bs = s; best = c; } } return best;
+  }
+  function wave() {
+    if (!told && brain.log.length >= 8) { told = true; pops.push({ s: 'It is learning you now', x: W / 2, y: Hh * .2, t: -1.2, c: '#ffb81c', z: 34 }); } // said once, then it gets on with it
+    const p = pace(), n = 1 + (Math.random() < .25 + p * .6) + (Math.random() < p * .7) + (p > .6 && Math.random() < .4); for (let i = 0; i < n; i++) toss(choose());
+    if (clock > 9 && Math.random() < .16 + p * .3) { const near = clamp(Math.round(((lastBlade ?? W / 2) / W - .12) / .19), 0, 4); toss({ lane: near === lastLane ? (near + 2) % 5 : near }, { bomb: true }); } // bombs come up where the blade already is
+    if (clock > 20 && Math.random() < .04) toss(option(0), { gold: true }); next = (1.5 - p * .7) * rnd(.85, 1.15);
+  }
+  // What cost the player most, from what actually happened: compare each kind of throw with all the rest.
+  function weakness() {
+    const L = brain.log; if (L.length < 6) return ['Too quick to read you', 'It needs a few more throws to find your weakness.']; const KN = { persimmon: 'oranges', melon: 'watermelons', lime: 'limes', plum: 'plums', dragon: 'dragon fruit', kiwi: 'kiwis' };
+    const tests = KINDS.map((k, i) => [KN[k.n], v => v[i] === 1]).concat([['far-away fruit', v => v[NK] > .38], ['a crowded screen', v => v[NK + 1] >= .5], ['low, short throws', v => v[NK + 2] === 1], ['starting from a standstill', v => v[NK + 3] === 1], ['the edges of the screen', v => v[NK + 4] === 1]]);
+    const avg = (a, k) => a.reduce((s, x) => s + x[k], 0) / a.length; let best = null;
+    for (const [name, f] of tests) { const A = L.filter(x => f(x.v)), B = L.filter(x => !f(x.v)); if (A.length < 3 || B.length < 3) continue; const d = avg(A, 'y') - avg(B, 'y'), s = d * Math.sqrt(A.length * B.length / L.length); if (d > .03 && (!best || s > best.s)) best = { s, name, miss: A.filter(x => x.y === 1).length, n: A.length, a: avg(A, 'secs'), b: avg(B, 'secs') }; }
+    if (!best) return ['No clear weakness', 'You were just as quick with everything it tried.'];
+    return [`Your weakness: ${best.name}`, best.miss / best.n >= .25 ? `You missed ${best.miss} of ${best.n}.` : `${best.a.toFixed(1)} seconds on average, against ${best.b.toFixed(1)} for the rest.`];
   }
   function start() {
-    sound(); state = 'play'; score = 0; lives = 3; clock = 0; next = .7; frenzy = combo = 0; things = things.filter(t => !t.menu); sec.classList.add('playing'); document.documentElement.classList.add('in-game');
+    sound(); state = 'play'; score = 0; lives = 3; clock = 0; next = .7; combo = 0; brain = newBrain(); lastLane = -1; lastBlade = null; handV = 0; told = false; things = things.filter(t => !t.menu); sec.classList.add('playing'); document.documentElement.classList.add('in-game');
     $('#score').textContent = 0; $$('#lives i').forEach(i => i.classList.remove('gone')); if (Math.abs(sec.getBoundingClientRect().top) > 4) App.glideTo(sec);
   }
   function end(quit) {
     state = 'over'; menuT = .9; sec.classList.remove('playing'); document.documentElement.classList.remove('in-game'); things = []; const rec = score > best;
     if (rec) { best = score; $('#best').textContent = best; try { localStorage.setItem('slice-best', best); } catch {} }
-    $('#gTitle').textContent = quit && !score ? 'One last thing' : `${score} point${score === 1 ? '' : 's'}`;
-    $('#gText').textContent = quit && !score ? 'Slice the persimmon to start. Three misses ends it, and leave the bombs alone.' : rec ? 'New best. Slice the persimmon to go again, or come and say hello.' : `Your best is ${best}. Slice the persimmon to go again, or come and say hello.`;
+    const intro = 'A machine learning system is playing against you. It learns what you miss or reach late, then throws more of it. Lose all three lives and it tells you your weakness.', tell = quit ? null : weakness();
+    $('#gWeak').hidden = !tell; $('#gWeak').textContent = tell ? tell[0] : '';
+    $('#gTitle').textContent = quit && !score ? 'Can you beat the model?' : `${score} point${score === 1 ? '' : 's'}`;
+    $('#gText').textContent = quit && !score ? intro : `${rec ? 'New best. ' : `Your best is ${best}. `}${tell ? tell[1] + ' ' : ''}Slice the fruit to go again.`;
     $('#play').textContent = quit && !score ? 'Play' : 'Play again'; $('#gMail').hidden = false;
     if (!quit) { tone(330, 160, .5, .16, 'triangle'); tone(220, 80, .8, .16, 'triangle', .16); }
   }
@@ -75,7 +111,8 @@
     sparks.push({ x: t.x, y: t.y, a, r: t.r * 2.5, t: 0 });
     hiss(2600, 500, .16, .4, .8); tone(170, 70, .13, .3);
     if (t.menu) { start(); return; }
-    if (t.k === CRYSTAL) { frenzy = 4; slowmo = .5; score += 5; pops.push({ s: 'Crystal! +5', x: t.x, y: t.y, t: 0, c: '#ffe7b0', z: 50 }); [660, 880, 1320].forEach((f, i) => tone(f, f * 1.01, .4, .13, 'sine', i * .07)); }
+    learn(t, clamp(t.age / t.span));
+    if (t.k === CRYSTAL) { slowmo = 1.6; score += 5; pops.push({ s: 'Slow time +5', x: t.x, y: t.y, t: 0, c: '#ffe7b0', z: 50 }); [660, 880, 1320].forEach((f, i) => tone(f, f * 1.01, .4, .13, 'sine', i * .07)); }
     else score++;
     combo++; comboT = .24; comboX = t.x; comboY = t.y; $('#score').textContent = score;
     $('#score').animate([{ transform: 'scale(1.22)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
@@ -90,7 +127,7 @@
     for (const c of list.length ? list : [e]) {
       const p = [c.clientX - b.left, c.clientY - b.top, now]; pts.push(p);
       if (lastP && now - lastP[2] < 120) { const dx = p[0] - lastP[0], dy = p[1] - lastP[1], d = Math.hypot(dx, dy); lastSwipe += d; if (d > 1.5) hitTest(lastP, p, dx, dy, d); }
-      lastP = p;
+      lastP = p; lastBlade = p[0];
     }
   };
   let speed = 0, spT = 0, spD = 0;
@@ -110,15 +147,13 @@
   const sprite = (img, x, y, a, r) => { const s = r / R, c = Math.cos(a) * s * dpr, n = Math.sin(a) * s * dpr; g.setTransform(c, n, -n, c, x * dpr, y * dpr); g.drawImage(img, -C, -C); };
   function step(dt, real) {
     if (state === 'play') {
-      clock += dt; frenzy -= dt; next -= dt * (frenzy > 0 ? 4 : 1);
-      if (next <= 0) {
-        const hard = clamp(clock / 70), n = frenzy > 0 ? 1 : 1 + (Math.random() * (1.8 + hard * 2.6) | 0); for (let i = 0; i < n; i++) throwOne(false, i, n);
-        if (frenzy <= 0 && clock > 5 && Math.random() < .16 + hard * .3) throwOne(true, 0, 1); next = (1.55 - hard * .65) * rnd(.8, 1.15);
-      }
+      clock += dt;
+      if ((next -= dt) <= 0) wave();
+      handV += ((performance.now() - (lastP ? lastP[2] : 0) < 90 ? speed : 0) - handV) * (1 - Math.exp(-6 * real)); // is the hand moving right now?
     } else if (menuT > 0 && (menuT -= real) <= 0) menu();
     const G = grav();
-    for (const t of things) { if (t.menu) { const s = performance.now() / 600; t.dy = Math.sin(s) * 9; t.a = Math.sin(s * .7) * .16; continue; } t.a += t.va * dt; t.vy += G * dt; t.x += t.vx * dt; t.y += t.vy * dt; }
-    if (state === 'play') for (const t of things) if (t.vy > 0 && t.y > Hh + t.r * 1.3) { t.gone = true; if (!t.bomb && state === 'play' && t.k !== CRYSTAL && frenzy <= 0) lose(t.x); }
+    for (const t of things) { if (t.y < Hh) t.age += dt; if (t.menu) { const s = performance.now() / 600; t.dy = Math.sin(s) * 9; t.a = Math.sin(s * .7) * .16; continue; } t.a += t.va * dt; t.vy += G * dt; t.x += t.vx * dt; t.y += t.vy * dt; }
+    if (state === 'play') for (const t of things) if (t.vy > 0 && t.y > Hh + t.r * 1.3) { t.gone = true; if (!t.bomb && state === 'play' && t.k !== CRYSTAL) { learn(t, 1); lose(t.x); } }
     things = things.filter(t => !t.gone);
     for (const h of halves) { h.vy += G * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.a += h.va * dt; } halves = halves.filter(h => h.y < Hh + h.r * 2);
     for (const d of drops) { d.t += dt; d.vy += G * dt; d.x += d.vx * dt; d.y += d.vy * dt; } drops = drops.filter(d => d.t < 1 && d.y < Hh + 20); if (drops.length > 220) drops.splice(0, drops.length - 220);
@@ -139,9 +174,9 @@
     for (const s of sparks) { const p = s.t / .22, w = s.r * (.4 + p * .8), h = 5 * (1 - p); g.save(); g.translate(s.x, s.y); g.rotate(s.a); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-w, 0); g.lineTo(0, -h); g.lineTo(w, 0); g.lineTo(0, h); g.fill(); g.restore(); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     while (pts.length && now - pts[0][2] > 150) pts.shift(); if (pts.length > 80) pts.splice(0, pts.length - 80); if (pts.length > 2) ribbon(g, pts, now, 150, clamp(3 + speed * 3.5, 4, 13), '#fff0df', '#ffb81c');
-    g.textAlign = 'center'; g.lineJoin = 'round'; for (const p of pops) { const e = 1 - Math.pow(1 - clamp(p.t / .22), 3); g.globalAlpha = clamp((1.1 - p.t) * 3); g.font = `${p.z * (.5 + e * .5) * clamp(W / 700, .62, 1)}px Dela,"Arial Black",sans-serif`; g.strokeStyle = '#170a12'; g.lineWidth = 8; g.strokeText(p.s, p.x, p.y - p.t * 34); g.fillStyle = p.c; g.fillText(p.s, p.x, p.y - p.t * 34); } g.globalAlpha = 1;
+    g.textAlign = 'center'; g.lineJoin = 'round'; for (const p of pops) { const e = p.t < 0 ? 1 : 1 - Math.pow(1 - clamp(p.t / .22), 3); g.globalAlpha = clamp((1.1 - p.t) * 3); g.font = `${p.z * (.5 + e * .5) * clamp(W / 700, .62, 1)}px Dela,"Arial Black",sans-serif`; g.strokeStyle = '#170a12'; g.lineWidth = 8; g.strokeText(p.s, p.x, p.y - Math.max(0, p.t) * 34); g.fillStyle = p.c; g.fillText(p.s, p.x, p.y - Math.max(0, p.t) * 34); } g.globalAlpha = 1;
     if (flash > 0) { g.globalAlpha = flash * .85; g.fillStyle = '#fff0df'; g.fillRect(0, 0, W, Hh); g.globalAlpha = 1; }
   }
-  tickers.add((dt, now) => { if (!shown || document.hidden) return; const real = Math.min(dt, .04); step(real * (slowmo > 0 ? .3 : 1), real); draw(now); }); // off screen or in another tab means paused
-  App.game = { get state() { return state; }, get score() { return score; }, get lives() { return lives; }, get things() { return things; } };
+  tickers.add((dt, now) => { if (!shown || document.hidden) return; const real = Math.min(dt, .04); step(real * (slowmo > 0 ? .45 : 1), real); draw(now); }); // off screen or in another tab means paused
+  App.game = { get state() { return state; }, get score() { return score; }, get lives() { return lives; }, get things() { return things; }, get brain() { return brain; }, weakness, pace, choose, option, feats, get clock() { return clock; } };
 })();

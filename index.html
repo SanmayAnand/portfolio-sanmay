@@ -21,6 +21,7 @@
 <script defer src="js/crystal.js"></script>
 <script defer src="js/main.js" onerror="document.documentElement.classList.remove('js','intro')"></script>
 <script defer src="js/lab.js"></script>
+<script defer src="js/oracle.js"></script>
 <script defer src="js/game.js"></script>
 </head>
 <body>
@@ -40,21 +41,26 @@
 </div>
 <div class="slash" id="slash" aria-hidden="true"><i></i><i></i><b></b></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="half"><path class="rind" d="M-100 0A100 100 0 0 1 100 0Z"/><path class="pith" d="M-91 0A91 91 0 0 1 91 0Z"/><g class="flesh"><path transform="rotate(-72)" d="M0-15-20-73Q0-91 20-73Z"/><path transform="rotate(-36)" d="M0-15-20-73Q0-91 20-73Z"/><path transform="rotate(0)" d="M0-15-20-73Q0-91 20-73Z"/><path transform="rotate(36)" d="M0-15-20-73Q0-91 20-73Z"/><path transform="rotate(72)" d="M0-15-20-73Q0-91 20-73Z"/></g></g></defs></svg>
 <div id="page">
+<span class="progress" id="progress" aria-hidden="true"></span>
 <header class="nav" id="nav">
-  <a class="nav-name" href="#top">Sanmay</a>
-  <nav id="menu" aria-label="Sections">
-    <a href="#experience">Experience</a>
-    <a href="#works">Works</a>
-    <a href="#lab">ML lab</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-    <a href="#game">Game</a>
-  </nav>
-  <button class="btn small" data-open-resume>Résumé</button>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-  <span class="progress" id="progress"></span>
+  <a class="nav-name" href="#top">Sanmay<i>.</i></a>
+  <div class="nav-bar">
+    <nav id="menu" aria-label="Sections">
+      <span class="mark" id="mark" aria-hidden="true"></span>
+      <a href="#experience">Experience</a>
+      <a href="#works">Works</a>
+      <a href="#lab">ML lab</a>
+      <a href="#blog">Blog</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="#game">Game</a>
+    </nav>
+    <button class="cv" data-open-resume>Résumé</button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
 </header>
 
 <main>
@@ -69,27 +75,26 @@
         <a class="btn" href="#works" data-magnet>See the work</a>
       </div>
     </div>
-    <p class="hint fine-only">Hold the persimmon. Swipe through anything big.</p>
+    <p class="hint fine-only">Hold the fruit. Swipe through anything big.</p>
   </section>
 
   <div class="marquee" data-tone="hot" aria-hidden="true"><div id="marquee"><span>Python</span><span>Rust</span><span>PyTorch</span><span>XGBoost</span><span>Kafka</span><span>GraphRAG</span><span>Kubernetes</span><span>Forecasting</span><span>FastAPI</span><span>SHAP</span></div></div>
 
   <section class="exp pale" id="experience" data-tone="pale">
+    <div class="citrus c-orange" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#half"/></svg><svg viewBox="-100 -100 200 200"><use href="#half" transform="rotate(180)"/></svg></div>
     <div class="wrap">
       <h2 data-slice>Experience</h2>
-      <div class="exp-head">
-        <div>
-          <h3>ML Intern</h3>
-          <p>National Statistical Office (MoSPI), Mumbai</p>
-        </div>
-        <p class="when">May – Jul 2026</p>
+      <div class="role">
+        <h3>ML Intern</h3>
+        <p class="org">National Statistical Office, MoSPI</p>
+        <p class="when">Mumbai, May – Jul 2026</p>
       </div>
+      <p class="lead">I built the pipeline that predicts what a household spends, from raw national survey data through to a tool with automated reports, checked against official NSS estimates. It merges four household schedules, engineers 40+ features and trains XGBoost models.</p>
       <div class="figures">
-        <div class="fig big"><b data-count="0.81" data-dp="2">0.81</b><p>R² on a held-out split. Built an ML pipeline on unit-level Household Consumption Expenditure Survey data: merged four household schedules, engineered 40+ features and trained XGBoost models to predict MPCE.</p></div>
-        <div class="fig"><b data-count="35" data-suf="%">35%</b><p>less manual validation, roughly. An anomaly-detection module (Isolation Forest and robust z-scores) flags inconsistent survey records.</p></div>
-        <div class="fig"><b data-count="12">12</b><p>fractile classes of households clustered, with SHAP explaining what drives MPCE to non-technical stakeholders.</p></div>
+        <div class="fig"><b data-count="0.81" data-dp="2">0.81</b><p>R² predicting household spending (MPCE) on a held-out split</p></div>
+        <div class="fig"><b data-count="35" data-suf="%">35%</b><p>less manual validation, roughly, by flagging inconsistent records automatically</p></div>
+        <div class="fig"><b data-count="12">12</b><p>fractile classes clustered, with SHAP explaining what drives spending</p></div>
       </div>
-      <p class="exp-foot">Packaged it as a config-driven Python tool with automated reports, checked against official NSS estimates.</p>
       <ul class="tags"><li>python</li><li>pandas</li><li>scikit-learn</li><li>xgboost</li><li>shap</li></ul>
     </div>
   </section>
@@ -98,18 +103,27 @@
     <div class="wrap">
       <h2 data-slice>Works</h2>
 
+      <div class="fields" id="fields" data-tone="pale">
+        <div class="graph" id="graph"><canvas id="edges" aria-hidden="true"></canvas></div>
+        <div class="legend" aria-live="polite">
+          <div class="legend-top"><h3 id="legendName"></h3><button class="goto" id="legendGo" hidden></button></div>
+          <ul id="legendList"></ul>
+        </div>
+      </div>
+
       <div class="stack">
         <article class="card kaki" id="p-baid" data-doc data-tone="hot"><div class="card-in">
           <div class="card-text">
             <div class="card-top"><h3><a href="https://github.com/froth-labs/BAiD" target="_blank" rel="noopener">BAiD</a></h3><span>2026</span></div>
-            <p class="desc">Shared memory layer for teams of AI agents, built at Froth Labs. It sits between the agents and their existing stores (Neo4j, S3), caches recalls in RAM, and catches lost updates when one agent writes over another's newer work. Cut lost updates from 64 to <strong>2</strong> in a 5-agent benchmark. Rust, 12 crates, 275 tests.</p>
+            <p class="desc">Shared memory layer for teams of AI agents, built at Froth Labs. It sits between the agents and their existing stores (Neo4j, S3), caches recalls in RAM, and catches lost updates when one agent writes over another's newer work. With 50 agents making 500 updates to a shared Neo4j store, 488 to 490 were silently lost without it and <strong>none</strong> with it. Rust, 12 crates, 500+ tests, with a Python SDK and an MCP server.</p>
             <ul class="tags"><li>rust</li><li>axum</li><li>tokio</li><li>neo4j</li><li>s3</li><li>prometheus</li></ul>
             <p class="links"><a href="https://github.com/froth-labs/BAiD" target="_blank" rel="noopener">GitHub</a><a href="https://frothlabs.in/" target="_blank" rel="noopener">Website</a></p>
           </div>
           <div class="toy toy-baid" id="toyBaid">
-            <p class="toy-num"><b id="baidN">64</b> lost updates</p>
-            <div class="cells" id="cells" aria-hidden="true"></div>
+            <p class="toy-num"><b id="baidN">488</b> of 500 updates lost</p>
+            <canvas id="cells" role="img" aria-label="500 dots, one per update. Lost updates are hollow."></canvas>
             <button class="btn ink" id="baidBtn" aria-pressed="false">Turn BAiD on</button>
+            <p class="toy-cap" id="baidCap">50 agents, 5 shared tasks. Each hollow dot is an update another agent overwrote.</p>
           </div>
         </div></article>
 
@@ -135,7 +149,7 @@
             <div class="card-top"><h3><a href="https://github.com/SanmayAnand/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation" target="_blank" rel="noopener">AKTE</a></h3><span>2026</span></div>
             <p class="desc">Adaptive Knowledge &amp; Teaching Engine. Turns an uploaded PDF into personalised study material through a 2-phase LLM pipeline on Amazon Bedrock, plus a 3D learning game in Three.js with quizzes and flashcards built from the student's own document. <strong>Top 4 of ~500 teams</strong> at the AWS AI for Bharat Hackathon.</p>
             <ul class="tags"><li>react</li><li>aws bedrock</li><li>lambda</li><li>dynamodb</li><li>three.js</li></ul>
-            <p class="links"><a href="https://github.com/SanmayAnand/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation" target="_blank" rel="noopener">GitHub</a></p>
+            <p class="links"><a href="https://github.com/SanmayAnand/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation" target="_blank" rel="noopener">GitHub</a><a href="https://builder.aws.com/content/3Bq6zkjHYhSSsWM9pcQGHzbLWpb/building-akte-a-serverless-ai-pipeline-that-rewrites-documents-to-match-your-knowledge-level" target="_blank" rel="noopener">AWS Builder blog</a></p>
           </div>
           <div class="toy toy-akte">
             <button class="flash" id="flash"><span class="flash-in" id="flashIn"><span class="f" id="flashQ">What does a student upload?</span><span class="b" id="flashA">Any PDF they need to learn.</span></span></button>
@@ -146,15 +160,18 @@
         <article class="card mango" id="p-rag" data-doc data-tone="hot"><div class="card-in">
           <div class="card-text">
             <div class="card-top"><h3><a href="https://github.com/SanmayAnand/RAG-Search-Engine" target="_blank" rel="noopener">RAG search engine</a></h3><span>2026</span></div>
-            <p class="desc">Movie search engine built up from keyword matching to semantic search: an inverted index with Porter stemming, then TF-IDF, then BM25 ranking, then cosine similarity over <strong>384-dimensional</strong> MiniLM embeddings. It covers the retrieval half of RAG so far; chunking is next, then answer generation.</p>
-            <ul class="tags"><li>python</li><li>nltk</li><li>numpy</li><li>sentence-transformers</li><li>pytorch</li></ul>
+            <p class="desc">A movie search engine I am building from scratch, one layer at a time, until it can answer questions with sources. The scope runs from an inverted index and <strong>BM25</strong> to embeddings and chunking, hybrid search with rank fusion, LLM query rewriting and re-ranking, evaluation on a golden dataset, then cited answers, agentic search and image search.</p>
+            <ol class="scope" aria-label="Scope of the project"><li>Keyword</li><li>Semantic</li><li>Hybrid</li><li>Re-rank</li><li>Evaluate</li><li>Generate</li><li>Agentic</li><li>Multimodal</li></ol>
+            <p class="toy-cap" id="ragLive">Work in progress. The repo has the current state.</p>
             <p class="links"><a href="https://github.com/SanmayAnand/RAG-Search-Engine" target="_blank" rel="noopener">GitHub</a></p>
           </div>
           <div class="toy toy-rag">
-            <label for="q">Search my projects with the same BM25</label>
-            <input id="q" type="search" value="llm pipelines in python" autocomplete="off" spellcheck="false">
+            <label for="q">Search my projects. Try it.</label>
+            <div class="search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="q" type="search" value="" placeholder="What are you looking for?" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
+            <div class="tries" id="tries" role="group" aria-label="Suggested searches"><button>keep my files secret</button><button>help students study</button><button>stop agents overwriting each other</button><button>recognise a photo</button><button>rust</button></div>
+            <div class="modes" role="group" aria-label="Search method"><button data-m="keyword" aria-pressed="false">Keyword</button><button data-m="semantic" aria-pressed="false">Semantic</button><button data-m="hybrid" aria-pressed="true">Hybrid</button></div>
             <ol id="hits"></ol>
-            <p class="toy-cap" id="ragCap">k1 = 1.5, b = 0.75, running in your browser</p>
+            <p class="toy-cap" id="ragCap"></p>
           </div>
         </div></article>
       </div>
@@ -185,25 +202,66 @@
   </section>
 
   <section class="lab pale" id="lab" data-tone="pale">
-    <div class="wrap lab-grid">
-      <div class="lab-text">
-        <h2 data-slice>Train a model</h2>
-        <p class="lead">This is a real neural network, learning in your browser right now. Paint fruit onto the board and watch it redraw the line between persimmons and limes.</p>
-        <div class="seg" role="group" aria-label="Fruit to paint">
-          <button id="cls1" aria-pressed="true"><i class="dot k"></i>Persimmon</button>
-          <button id="cls0" aria-pressed="false"><i class="dot l"></i>Lime</button>
+    <div class="citrus c-lime" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#half"/></svg><svg viewBox="-100 -100 200 200"><use href="#half" transform="rotate(180)"/></svg></div>
+    <div class="citrus c-lime two" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#half"/></svg><svg viewBox="-100 -100 200 200"><use href="#half" transform="rotate(180)"/></svg></div>
+    <div class="wrap">
+      <h2 data-slice>ML lab</h2>
+      <div class="lab-grid">
+        <div class="lab-text">
+          <h3>Train a model</h3>
+          <p class="lead">This is a real neural network, learning in your browser right now. Paint fruit onto the board and watch it redraw the line between oranges and limes.</p>
+          <p class="seg-label">Paint with</p>
+          <div class="seg" role="group" aria-label="Fruit to paint">
+            <button id="cls1" aria-pressed="true"><i class="dot k"></i>Orange</button>
+            <button id="cls0" aria-pressed="false"><i class="dot l"></i>Lime</button>
+          </div>
+          <p class="seg-label">Or start from a shape</p>
+          <div class="shapes" role="group" aria-label="Start from a shape">
+            <button data-set="spiral" aria-pressed="true"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path class="o" d="M22.0 20.0L22.7 20.8L23.0 22.0L22.8 23.5L21.9 24.9L20.4 26.0L18.4 26.7L16.1 26.6L13.7 25.7L11.6 24.0L10.0 21.4L9.2 18.3L9.5 14.8L10.9 11.4L13.5 8.4L17.0 6.2L21.3 5.1L26.0 5.4L30.5 7.2L34.5 10.4"/><path class="l" d="M18.0 20.0L17.3 19.2L17.0 18.0L17.2 16.5L18.1 15.1L19.6 14.0L21.6 13.3L23.9 13.4L26.3 14.3L28.4 16.0L30.0 18.6L30.8 21.7L30.5 25.2L29.1 28.6L26.5 31.6L23.0 33.8L18.7 34.9L14.0 34.6L9.5 32.8L5.5 29.6"/></svg>Spiral</button><button data-set="ring" aria-pressed="false"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle class="l" cx="20" cy="20" r="15"/><circle class="of" cx="20" cy="20" r="7"/></svg>Ring</button><button data-set="xor" aria-pressed="false"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path class="of" d="M21 4h13a2 2 0 0 1 2 2v13H21zM4 21h15v15H6a2 2 0 0 1-2-2z"/><path class="lf" d="M6 4h13v15H4V6a2 2 0 0 1 2-2zM21 21h15v13a2 2 0 0 1-2 2H21z"/></svg>Checkers</button><button data-set="clear"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect class="e" x="5" y="5" width="30" height="30" rx="5"/></svg>Clear</button>
+          </div>
+          <dl class="readout">
+            <div><dt>Accuracy</dt><dd id="mlAcc">–</dd></div>
+            <div><dt>Loss</dt><dd id="mlLoss">–</dd></div>
+            <div><dt>Epoch</dt><dd id="mlEpoch">0</dd></div>
+          </dl>
+          <p class="note">Two hidden layers of 16 tanh units, trained with Adam. Accuracy is on the points you see, so it is training accuracy. No libraries.</p>
         </div>
-        <div class="seg" role="group" aria-label="Example data">
-          <button data-set="spiral">Spiral</button><button data-set="ring">Ring</button><button data-set="xor">Checkers</button><button data-set="clear">Clear</button>
-        </div>
-        <dl class="readout">
-          <div><dt>Accuracy</dt><dd id="mlAcc">–</dd></div>
-          <div><dt>Loss</dt><dd id="mlLoss">–</dd></div>
-          <div><dt>Epoch</dt><dd id="mlEpoch">0</dd></div>
-        </dl>
-        <p class="note">Two hidden layers of 16 tanh units, trained with Adam. Accuracy is on the points you see, so it is training accuracy. No libraries.</p>
+        <div class="board"><canvas id="labCanvas" aria-label="Paint training points here"></canvas></div>
       </div>
-      <div class="board"><canvas id="labCanvas" aria-label="Paint training points here"></canvas></div>
+
+      <div class="lab-grid flip" id="guess">
+        <div class="lab-text">
+          <h3>Can you be random?</h3>
+          <p class="lead">Press left or right, in any order you like. Before every press, a small model has already locked in a guess about what you'll do. It starts out clueless and learns your habits as you go.</p>
+          <p class="noticed" id="noticed" aria-live="polite">Most people drop into a pattern within about 20 presses.</p>
+          <p class="note">An online logistic regression over your last few presses, updated after each one. <button class="textlink" id="oracleReset">Start over</button></p>
+        </div>
+        <div class="oracle" id="oracle">
+          <div class="sealed" id="sealed"><span id="sealedTop">Guess locked in</span><b id="sealedBig">?</b></div>
+          <div class="picks"><button id="pickL">Left</button><button id="pickR">Right</button></div>
+          <div class="strip" id="strip" aria-hidden="true"></div>
+          <div class="meter" aria-hidden="true"><i id="meterFill"></i><em></em></div>
+          <p class="verdict" id="verdict" aria-live="polite"><b>Reading you</b><span>Verdict after 10 more presses</span></p>
+          <p class="meter-cap"><span id="oracleScore">No presses yet</span><span>50% is a coin flip</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog" id="blog" data-tone="hot">
+    <div class="wrap">
+      <h2 data-slice>Blog</h2>
+      <!-- One <article> per post, newest first -->
+      <div class="posts">
+        <article>
+          <p class="post-meta"><span class="mins"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>10 min read</span><span>AWS Builder Center</span><time datetime="2026-04-03">3 Apr 2026</time></p>
+          <div>
+            <h3><a href="https://builder.aws.com/content/3Bq6zkjHYhSSsWM9pcQGHzbLWpb/building-akte-a-serverless-ai-pipeline-that-rewrites-documents-to-match-your-knowledge-level" target="_blank" rel="noopener">Building AKTE: A Serverless AI Pipeline That Rewrites Documents to Match Your Knowledge Level</a></h3>
+            <p class="lead">We built AKTE for the AWS AI for Bharat Hackathon - a fully serverless system using Lambda, S3, DynamoDB, and Amazon Bedrock that detects a reader's knowledge level through a short quiz, then uses Claude Haiku 3.5 to rewrite any PDF into their personalised version.</p>
+            <span class="read" aria-hidden="true">Read the article</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -215,9 +273,10 @@
           <h3>B.Tech, Computer Science (AI &amp; ML)</h3>
           <p class="dim">VIT Chennai, 2024 – 2028 (expected)</p>
           <p>Ranked 2nd of 150 in first year (CSE, CPS), then upgraded to CSE (AI &amp; ML).</p>
+          <p>Sem 1 GPA was <strong>9.72</strong>.</p>
           <p>Class 12 (CBSE, 2024): <strong>92%</strong><br>Class 10 (ICSE, 2022): <strong>95.3%</strong></p>
         </div>
-        <div class="gpa"><b data-count="9.38" data-dp="2">9.38</b><p>CGPA out of 10. Sem 1 GPA was 9.72.</p></div>
+        <div class="gpa"><b data-count="9.38" data-dp="2">9.38</b><p>CGPA out of 10</p></div>
       </div>
 
       <h2 id="achievements" data-slice>Achievements</h2>
@@ -231,6 +290,8 @@
   </section>
 
   <section class="skills pale" id="skills" data-tone="pale">
+    <div class="citrus c-melon" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#half"/></svg><svg viewBox="-100 -100 200 200"><use href="#half" transform="rotate(180)"/></svg></div>
+    <div class="citrus c-mango" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#half"/></svg><svg viewBox="-100 -100 200 200"><use href="#half" transform="rotate(180)"/></svg></div>
     <div class="wrap">
       <h2 data-slice>Skills</h2>
       <div class="pills" id="pills">
@@ -258,6 +319,7 @@
         <li><a href="https://x.com/sanmayanand_" target="_blank" rel="noopener">X</a></li>
         <li><button data-open-resume>Résumé</button></li>
       </ul>
+      <p class="onward">Or stay a minute and <a href="#game">play against a machine learning system</a> that learns how you slice.</p>
     </div>
   </section>
 
@@ -266,19 +328,20 @@
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0d2b"/><stop offset=".65" stop-color="#7a1f45"/><stop offset="1" stop-color="#d6443a"/></linearGradient>
       <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb45c"/><stop offset="1" stop-color="#ff5b22"/></linearGradient></defs>
       <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
-      <circle cx="800" cy="520" r="250" fill="url(#sun)"/>
+      <circle cx="800" cy="560" r="225" fill="url(#sun)"/>
       <path fill="#a02c49" d="M0 700c160-60 260-150 420-130s210 90 360 100 260-140 430-120 250 90 390 80v270H0z"/>
       <path fill="#5d1a3c" d="M0 780c200-20 300-110 480-90s250 80 420 70 260-90 420-70 180 60 280 50v160H0z"/>
       <path fill="#260c22" d="M0 860c260-50 420-60 700-40s600-40 900 0v80H0z"/>
-      <g fill="none" stroke="#1b0818" stroke-linecap="round"><path stroke-width="20" d="M-20 90c150-10 260 30 400 100"/><path stroke-width="10" d="M190 105c50-50 100-60 160-62M300 150c30 40 40 60 44 100"/><path stroke-width="16" d="M1620 40c-120 20-210 70-300 150"/><path stroke-width="8" d="M1440 95c-50-20-100-20-140-6"/></g>
-      <g fill="#ff7a2f"><ellipse cx="346" cy="292" rx="42" ry="37"/><ellipse cx="392" cy="232" rx="38" ry="33"/><ellipse cx="1312" cy="232" rx="42" ry="37"/><ellipse cx="1296" cy="124" rx="32" ry="28"/></g>
-      <g fill="#8fae3a"><path d="m346 266-30-8 20-6 10-14 10 14 20 6z"/><path d="m392 208-26-8 18-5 8-12 8 12 18 5z"/><path d="m1312 206-30-8 20-6 10-14 10 14 20 6z"/><path d="m1296 104-22-7 15-4 7-10 7 10 15 4z"/></g>
+      <g fill="none" stroke="#1b0818" stroke-linecap="round"><path stroke-width="20" d="M-20 90c150-10 260 30 400 100"/><path stroke-width="10" d="M190 105c50-50 100-60 160-62M300 150c30 40 40 60 44 100"/><path stroke-width="16" d="M1620 40c-120 20-210 70-300 150"/><path stroke-width="8" d="M1440 95c-30-12-60-16-90-14"/></g>
+      <g fill="#ff7a2f"><ellipse cx="346" cy="292" rx="42" ry="37"/><ellipse cx="392" cy="232" rx="38" ry="33"/><ellipse cx="1312" cy="232" rx="42" ry="37"/></g>
+      <g fill="#8fae3a"><path d="m346 266-30-8 20-6 10-14 10 14 20 6z"/><path d="m392 208-26-8 18-5 8-12 8 12 18 5z"/><path d="m1312 206-30-8 20-6 10-14 10 14 20 6z"/></g>
     </svg>
     <canvas id="gameCanvas"></canvas>
     <div class="hud" id="hud"><div><b id="score">0</b><span>best <i id="best">0</i></span></div><div class="lives" id="lives" aria-label="Lives"><i></i><i></i><i></i></div><button class="btn small" id="quit">Quit</button></div>
     <div class="panel" id="panel">
-      <h2 id="gTitle">One last thing</h2>
-      <p id="gText">Slice the persimmon to start. Three misses ends it, and leave the bombs alone.</p>
+      <h2 id="gTitle">Can you beat the model?</h2>
+      <p class="weakness" id="gWeak" hidden></p>
+      <p id="gText">A machine learning system is playing against you. It learns what you miss or reach late, then throws more of it. Lose all three lives and it tells you your weakness.</p>
       <div class="actions"><button class="btn primary" id="play">Play</button><a class="btn" id="gMail" href="#contact" hidden>Get in touch</a></div>
     </div>
     <button class="btn small sound" id="sound" aria-pressed="true">Sound on</button>

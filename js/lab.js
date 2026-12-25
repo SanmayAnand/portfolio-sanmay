@@ -41,7 +41,7 @@
   };
   const load = n => { pts = []; SETS[n](); reset(); show(); draw(); };
   const show = () => { $('#mlAcc').textContent = pts.length ? Math.round(acc * 100) + '%' : '–'; $('#mlLoss').textContent = pts.length ? loss.toFixed(2) : '–'; $('#mlEpoch').textContent = epoch; };
-  $$('[data-set]').forEach(b => b.addEventListener('click', () => load(b.dataset.set)));
+  $$('[data-set]').forEach(b => b.addEventListener('click', () => { load(b.dataset.set); $$('[data-set]').forEach(o => o.dataset.set === 'clear' || o.setAttribute('aria-pressed', o === b)); }));
   const pick = c => { cls = c; $('#cls1').setAttribute('aria-pressed', c === 1); $('#cls0').setAttribute('aria-pressed', c === 0); };
   $('#cls1').addEventListener('click', () => pick(1)); $('#cls0').addEventListener('click', () => pick(0));
   let down = false, lx = 9, ly = 9;
