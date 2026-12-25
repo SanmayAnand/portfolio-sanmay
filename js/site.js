@@ -59,13 +59,13 @@ for (const el of $$('[data-slice]')) {
 }
 
 /* ---- blade cursor: tip on the pointer, body swinging round to follow the heading ---- */
+const TONES = { dark: ['#ff5b22', '#ffb81c'], pale: ['#ff5b22', '#170a12'], hot: ['#170a12', '#fff0df'], game: ['#fff0df', '#ffb81c'] };
 const ptr = App.ptr = { x: innerWidth / 2, y: innerHeight / 2, vx: 0, vy: 0, seen: false };
 if (matchMedia('(any-hover:hover) and (any-pointer:fine)').matches) {
   const cur = $('#cursor'), label = $('#cursorLabel'), tc = $('#trail'), g = tc.getContext('2d');
   let ang = -.6, angV = 0, stretch = 0, px = ptr.x, py = ptr.y, pts = [], dirty = null, dpr = 1, tone = '#ff5b22', edge = '#fff0df', inGame = false, labelOn = false, lx = 0, ly = 0;
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); tc.width = innerWidth * dpr; tc.height = innerHeight * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener('resize', size);
-  const TONES = { dark: ['#ff5b22', '#ffb81c'], pale: ['#ff5b22', '#170a12'], hot: ['#170a12', '#fff0df'], game: ['#fff0df', '#ffb81c'] };
   const under = el => {
     if (!el || !el.closest) return;
     [tone, edge] = TONES[el.closest('[data-tone]')?.dataset.tone] || TONES.dark;
@@ -122,6 +122,27 @@ function ribbon(g, pts, now, life, width, fill, core) {
   const m = width + 6; return [x0 - m, y0 - m, x1 - x0 + m * 2, y1 - y0 + m * 2];
 }
 App.ribbon = ribbon;
+
+/* ---- click: a small cut, a few drops of juice, and the blade jabs ---- */
+{
+  const jab = $('#cursor svg'); let flip = 1, live = 0;
+  const splash = (x, y, target) => {
+    if (live > 5 || !target.closest || target.closest('#game,#hold,#labCanvas,input')) return; // those have their own feedback
+    const [tone, edge] = TONES[target.closest('[data-tone]')?.dataset.tone] || TONES.dark, box = document.createElement('div'), a = -.5 * flip + (Math.random() - .5) * .5; flip = -flip; live++;
+    box.className = 'splash'; box.setAttribute('aria-hidden', 'true'); box.style.cssText = `left:${x}px;top:${y}px`; document.body.append(box);
+    const bit = (cls, color, frames, ms, easing) => { const i = document.createElement('i'); i.className = cls; i.style.background = color; box.append(i); return i.animate(frames, { duration: ms, easing, fill: 'both' }); };
+    const r = `rotate(${a}rad)`;
+    bit('cut', edge, [{ transform: r + ' scale(0,1)' }, { transform: r + ' scale(1,1)', offset: .35 }, { transform: r + ' scale(1.1,0)' }], 300, 'ease-out');
+    const drops = Array.from({ length: 8 }, (_, i) => {
+      const side = i % 2 ? 1 : -1, d = a + side * (Math.PI / 2 + (Math.random() - .5) * 1.7), far = 24 + Math.random() * 34, s = .5 + Math.random() * .8, dx = Math.cos(d) * far, dy = Math.sin(d) * far, spin = `rotate(${d}rad)`;
+      return bit('drop', i % 4 === 3 ? edge : tone, [{ transform: `translate(0,0) ${spin} scale(${s * 1.7},${s * .7})`, easing: OUT }, { transform: `translate(${dx}px,${dy}px) ${spin} scale(${s})`, offset: .55, easing: 'ease-in' }, { transform: `translate(${dx * 1.15}px,${dy + 26}px) scale(0)` }], 460 + Math.random() * 160, 'linear');
+    });
+    Promise.allSettled(drops.map(d => d.finished)).then(() => { box.remove(); live--; });
+  };
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; splash(e.clientX, e.clientY, e.target); jab?.animate([{ transform: 'none' }, { transform: 'translateY(-5px) scale(.8,1.12)', offset: .3 }, { transform: 'none' }], { duration: 240, easing: OUT }); }, { capture: true, passive: true });
+  // On touch, wait for a real tap so scrolling never sets it off.
+  addEventListener('click', e => { if (e.pointerType && e.pointerType !== 'mouse' && e.detail) splash(e.clientX, e.clientY, e.target); }, { capture: true });
+}
 
 /* ---- nav, scroll-linked bits ---- */
 const nav = $('#nav'), menu = $('#menu'), burger = $('#burger');
