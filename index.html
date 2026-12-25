@@ -2,499 +2,307 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="clave-site-verification" content="4rhtfddxrw606a8r10dl">
 <title>Sanmay Anand</title>
 <meta name="description" content="Sanmay Anand, computer science (AI & ML) student at VIT Chennai.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0908'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='38' fill='%23e6a75c'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#170a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='25' fill='%23ff5b22'/%3E%3Cpath d='M32 20 14 13l12-1 6-9 6 9 12 1z' fill='%23c6dd4b'/%3E%3Cpath d='M4 52 60 22' stroke='%23170a12' stroke-width='5'/%3E%3C/svg%3E">
 <!-- Vercel Web Analytics (static-site version of @vercel/analytics) -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  // The opening plays on a normal visit; links straight to a section skip it.
+  document.documentElement.className = location.hash.length > 1 ? 'js' : 'js intro';
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg: #0a0908;
-    --text: #f1efec;
-    --muted: #928d84;
-    --muted-2: #625d55;
-    --border: #26221c;
-    --accent: #e6a75c;
-    --accent-soft: rgba(230,167,92,0.10);
-    --hl: #f2c14e;
-    --mono: 'JetBrains Mono', monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size:15px;
-    line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:'';
-    position:fixed; inset:0; z-index:-1;
-    background:
-      radial-gradient(620px 460px at 8% 2%, rgba(230,167,92,0.10), transparent 60%),
-      radial-gradient(480px 380px at 96% 68%, rgba(242,193,78,0.06), transparent 60%);
-  }
-  a{color:inherit; text-decoration:none;}
-  ::selection{background: var(--accent-soft); color:#fff;}
-
-  .wrap{max-width: 800px; margin:0 auto; padding: 0 24px;}
-
-  nav{
-    padding: 40px 0 24px;
-    display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:16px;
-  }
-  .nav-links{display:flex; flex-wrap:wrap; gap:6px 20px; list-style:none;}
-  .nav-links a{
-    color: var(--muted); font-size:13.5px;
-    transition: color .15s ease;
-  }
-  .nav-links a:hover{color:var(--text);}
-  .nav-links a:focus-visible{outline:1px solid var(--accent); outline-offset:4px;}
-  .resume-btn{
-    font-size:13px; color:var(--accent);
-    border:1px solid var(--border);
-    padding:7px 14px; border-radius:6px;
-    background:none; cursor:pointer; font-family:var(--mono);
-    transition: border-color .15s ease, background .15s ease;
-  }
-  .resume-btn:hover{border-color: var(--accent); background: var(--accent-soft);}
-  .resume-btn:focus-visible{outline:1px solid var(--accent); outline-offset:2px;}
-
-  hr{border:none; border-top:1px solid var(--border); margin: 0;}
-
-  section{padding: 56px 0;}
-  section + section{border-top:1px solid var(--border);}
-
-  .eyebrow{
-    font-size:12px; letter-spacing:.14em;
-    color: var(--accent); font-weight:600;
-    margin-bottom:28px;
-  }
-
-  /* ---- about ---- */
-  #about h1{
-    font-size: clamp(28px, 4.4vw, 38px);
-    font-weight:700;
-    margin-bottom:22px;
-    letter-spacing:-0.01em;
-  }
-  #about p{color: var(--text); max-width:600px; margin-bottom:16px;}
-  #about p.dim{color: var(--muted);}
-  .about-actions{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
-  .pill-btn{
-    font-size:13px; padding:9px 16px; border-radius:6px; cursor:pointer;
-    border:1px solid var(--border); color:var(--text); background:none; font-family:var(--mono);
-    transition: border-color .15s ease, background .15s ease;
-  }
-  .pill-btn:hover{border-color:var(--accent); background:var(--accent-soft);}
-  .pill-btn.primary{background:var(--text); color:var(--bg); border-color:var(--text);}
-  .pill-btn.primary:hover{background:var(--accent); border-color:var(--accent); color:#241605;}
-  .pill-btn:focus-visible{outline:1px solid var(--accent); outline-offset:2px;}
-
-  /* ---- item list (experience / works / education) ---- */
-  .item{padding: 26px 0; border-top:1px solid var(--border);}
-  .eyebrow + .item{border-top:none; padding-top:0;}
-  .item-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;}
-  .item-title{font-weight:700; font-size:16px;}
-  .item-title a{
-    border-bottom: 1px dashed transparent;
-    transition: color .15s ease, border-color .15s ease;
-  }
-  .item-title a:hover{color: var(--accent); border-bottom-color: var(--accent);}
-  .item-org{color:var(--accent); font-size:13px; margin-top:4px;}
-  .item-year{color:var(--muted-2); font-size:13px; white-space:nowrap;}
-  .item-desc{color:var(--muted); margin-top:12px; max-width:660px;}
-  .item-list{color:var(--muted); margin:12px 0 0 18px; max-width:660px;}
-  .item-list li{margin-bottom:6px;}
-  .item-list li::marker{color:var(--muted-2);}
-  .links{display:flex; gap:16px; margin-top:4px; font-size:13px;}
-  .links a{color:var(--accent);}
-  .links a:hover{text-decoration:underline; text-underline-offset:3px;}
-  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
-  .tag{
-    font-size:12px; color:var(--muted);
-    border:1px solid var(--border); border-radius:5px;
-    padding:4px 10px;
-  }
-
-  .hl{color: var(--hl); font-weight:700;}
-
-  .stat-row{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:18px;}
-  .stat-row .stat{font-size:13px; color:var(--muted);}
-  .stat-row .stat b{
-    display:block; font-size:19px; color:var(--hl); font-weight:700;
-    margin-bottom:2px;
-  }
-
-  /* ---- achievements ---- */
-  .achv{padding:20px 0; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:16px;}
-  .eyebrow + .achv{border-top:none; padding-top:0;}
-  .achv-title{font-weight:600; font-size:15px;}
-  .achv-desc{color:var(--muted); font-size:13.5px; margin-top:5px;}
-  .achv-year{color:var(--muted-2); font-size:13px; white-space:nowrap;}
-
-  /* ---- skills ---- */
-  .tool-group{margin-bottom:22px;}
-  .tool-group:last-child{margin-bottom:0;}
-  .tool-label{color:var(--muted-2); font-size:12px; margin-bottom:12px; letter-spacing:.05em;}
-  .tool-tags{display:flex; flex-wrap:wrap; gap:8px;}
-
-  /* ---- contact ---- */
-  #contact .rows{display:flex; flex-direction:column; gap:2px; max-width:460px;}
-  .crow{
-    display:flex; justify-content:space-between; gap:16px; padding:14px 0;
-    border-top:1px solid var(--border); font-size:14px;
-  }
-  .crow:first-of-type{border-top:none;}
-  .crow .k{color:var(--muted-2);}
-  .crow .v{color:var(--text); text-align:right; word-break:break-all;}
-  .crow .v:hover{color:var(--accent);}
-  #contact .about-actions{margin-top:30px;}
-
-  footer{
-    padding: 30px 0 60px; text-align:left;
-    color: var(--muted-2); font-size:12.5px;
-  }
-
-  /* ---- resume modal ---- */
-  .modal-overlay{
-    position:fixed; inset:0; background:rgba(0,0,0,0.72);
-    display:none; align-items:center; justify-content:center;
-    z-index:200; padding: 30px 16px;
-  }
-  .modal-overlay.open{display:flex;}
-  .modal{
-    background: #0c0d0e;
-    border:1px solid var(--border);
-    border-radius:12px;
-    width:100%; max-width:820px;
-    height: min(88vh, 1000px);
-    display:flex; flex-direction:column;
-    overflow:hidden;
-  }
-  .modal-head{
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-    padding: 14px 18px; border-bottom:1px solid var(--border);
-    flex-shrink:0;
-  }
-  .modal-head span{font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .modal-actions{display:flex; gap:10px; align-items:center;}
-  .modal-actions .pill-btn{padding:6px 12px;}
-  .modal-close{
-    background:none; border:1px solid var(--border); color:var(--text);
-    border-radius:6px; width:30px; height:30px; cursor:pointer; font-size:16px;
-    font-family:var(--mono);
-  }
-  .modal-close:hover{border-color:var(--accent); color:var(--accent);}
-  .modal-close:focus-visible{outline:1px solid var(--accent); outline-offset:2px;}
-  .modal-body{flex:1; background:#1a1a1a;}
-  .modal-body iframe{width:100%; height:100%; border:none; display:block;}
-
-  @media (max-width:700px){
-    .nav-links{gap:6px 18px;}
-    section{padding:44px 0;}
-    .modal-overlay{padding:0;}
-    .modal{height:100vh; height:100dvh; border-radius:0; border:none;}
-  }
-</style>
+<link rel="preload" href="fonts/dela-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/zen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/crystal.js"></script>
+<script defer src="js/main.js" onerror="document.documentElement.classList.remove('js','intro')"></script>
+<script defer src="js/lab.js"></script>
+<script defer src="js/game.js"></script>
 </head>
 <body>
 
-<div class="wrap">
-  <nav>
-    <ul class="nav-links">
-      <li><a href="#experience">experience</a></li>
-      <li><a href="#works">works</a></li>
-      <li><a href="#education">education</a></li>
-      <li><a href="#achievements">achievements</a></li>
-      <li><a href="#skills">skills</a></li>
-      <li><a href="#leadership">leadership</a></li>
-      <li><a href="#contact">contact</a></li>
-    </ul>
-    <button class="resume-btn" data-open-resume>resume ↗</button>
-  </nav>
-  <hr>
-
-  <section id="about">
-    <div class="eyebrow">ABOUT</div>
-    <h1>Hi, I'm Sanmay.</h1>
-    <p>I'm a computer science (AI &amp; ML) student at VIT Chennai. I like building ML models and the systems they run on: survey data pipelines at the National Statistical Office, a shared memory layer for AI agents in Rust, and event pipelines on Kafka.</p>
-    <p class="dim">Open to internships. Or just a good conversation about machine learning.</p>
-    <div class="about-actions">
-      <button class="pill-btn primary" data-open-resume>View résumé</button>
-      <a href="#contact" class="pill-btn">Get in touch</a>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="eyebrow">EXPERIENCE</div>
-
-    <div class="item">
-      <div class="item-head">
-        <div>
-          <div class="item-title">ML Intern</div>
-          <div class="item-org">National Statistical Office (MoSPI), Mumbai</div>
-        </div>
-        <div class="item-year">May – Jul 2026</div>
-      </div>
-      <ul class="item-list">
-        <li>Built an ML pipeline on unit-level Household Consumption Expenditure Survey data: merged four household schedules, engineered 40+ features and trained XGBoost models to predict MPCE (R² of <span class="hl">0.81</span> on a held-out split).</li>
-        <li>Wrote an anomaly-detection module (Isolation Forest and robust z-scores) to flag inconsistent survey records, cutting manual validation by about <span class="hl">35%</span>.</li>
-        <li>Clustered households across 12 fractile classes and used SHAP to explain what drives MPCE, for non-technical stakeholders.</li>
-        <li>Packaged it as a config-driven Python tool with automated reports, checked against official NSS estimates.</li>
-      </ul>
-      <div class="tags">
-        <span class="tag">python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">xgboost</span><span class="tag">shap</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="works">
-    <div class="eyebrow">WORKS</div>
-
-    <div class="item">
-      <div class="item-head">
-        <div>
-          <div class="item-title"><a href="https://github.com/froth-labs/BAiD" target="_blank" rel="noopener">baid</a></div>
-          <div class="links"><a href="https://github.com/froth-labs/BAiD" target="_blank" rel="noopener">github ↗</a><a href="https://frothlabs.in/" target="_blank" rel="noopener">website ↗</a></div>
-        </div>
-        <div class="item-year">2026</div>
-      </div>
-      <div class="item-desc">Shared memory layer for teams of AI agents, built at Froth Labs. It sits between the agents and their existing stores (Neo4j, S3), caches recalls in RAM, and catches lost updates when one agent writes over another's newer work. Cut lost updates from 64 to <span class="hl">2</span> in a 5-agent benchmark. Rust, 12 crates, 275 tests.</div>
-      <div class="tags">
-        <span class="tag">rust</span><span class="tag">axum</span><span class="tag">tokio</span><span class="tag">neo4j</span><span class="tag">s3</span><span class="tag">prometheus</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title"><a href="https://github.com/SanmayAnand/Avents" target="_blank" rel="noopener">avents</a></div>
-        <div class="item-year">2026</div>
-      </div>
-      <div class="item-desc">Event processing platform on Kafka. A Spring Boot service validates and normalises incoming events and an archiver writes them to S3. Alongside it run anomaly detection, a Temporal Fusion Transformer that forecasts the platform's own metrics (alerts <span class="hl">10+ min</span> before a breach), and GraphRAG root-cause analysis with Neo4j and a local Llama 3.2. Deployed on EKS with Terraform and Jenkins.</div>
-      <div class="tags">
-        <span class="tag">java</span><span class="tag">spring boot</span><span class="tag">kafka</span><span class="tag">fastapi</span><span class="tag">pytorch</span><span class="tag">neo4j</span><span class="tag">kubernetes</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title"><a href="https://github.com/SanmayAnand/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation" target="_blank" rel="noopener">akte</a></div>
-        <div class="item-year">2026</div>
-      </div>
-      <div class="item-desc">Adaptive Knowledge &amp; Teaching Engine. Turns an uploaded PDF into personalised study material through a 2-phase LLM pipeline on Amazon Bedrock, plus a 3D learning game in Three.js with quizzes and flashcards built from the student's own document. <span class="hl">Top 4 of ~500 teams</span> at the AWS AI for Bharat Hackathon.</div>
-      <div class="tags">
-        <span class="tag">react</span><span class="tag">aws bedrock</span><span class="tag">lambda</span><span class="tag">dynamodb</span><span class="tag">three.js</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title"><a href="https://github.com/SanmayAnand/Code-Reviewer" target="_blank" rel="noopener">code reviewer</a></div>
-        <div class="item-year">2026</div>
-      </div>
-      <div class="item-desc">Web app that reviews Python and Java code for code smells and technical debt. A static pass (Python ast, javalang) measures complexity, nesting, coupling and method length, then an LLM uses those metrics to find semantic issues and suggest a named refactoring for each. Falls back to static-only results when no LLM is available.</div>
-      <div class="tags">
-        <span class="tag">python</span><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">sqlite</span><span class="tag">llms</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title"><a href="https://github.com/SanmayAnand/RR9-imputation-audit" target="_blank" rel="noopener">rr-9 imputation audit</a></div>
-        <div class="item-year">2026</div>
-      </div>
-      <div class="item-desc">Re-ran the validation of a published imputation framework for sparse space biology data (NASA RR-9 mission) as part of the NASA OSDR AI/ML working group. Found that the test animals were inside every training set; with them excluded, the reported <span class="hl">1.00</span> accuracy drops to 0.65–0.78 for random forests.</div>
-      <div class="tags">
-        <span class="tag">python</span><span class="tag">scikit-learn</span><span class="tag">jupyter</span><span class="tag">imputation</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title"><a href="https://github.com/SanmayAnand/vault-api" target="_blank" rel="noopener">vault</a></div>
-        <div class="item-year">2026</div>
-      </div>
-      <div class="item-desc">Computer-vision app that recognises trading cards from a photo of a binder page, with condition grading and live pricing across 35,000+ cards.</div>
-      <div class="tags">
-        <span class="tag">react native</span><span class="tag">fastapi</span><span class="tag">pytorch</span><span class="tag">yolov8</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title"><a href="https://github.com/SanmayAnand/Fuse-FileSystem-OS" target="_blank" rel="noopener">fuse filesystem</a></div>
-        <div class="item-year">2025</div>
-      </div>
-      <div class="item-desc">Encrypted, role-based filesystem written from scratch in C. AES-256-GCM encryption, 10 VFS operations, under 10% overhead vs. native ext4.</div>
-      <div class="tags">
-        <span class="tag">c</span><span class="tag">fuse</span><span class="tag">openssl</span><span class="tag">aws s3</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="education">
-    <div class="eyebrow">EDUCATION</div>
-
-    <div class="item">
-      <div class="item-head">
-        <div>
-          <div class="item-title">B.Tech, Computer Science (AI &amp; ML)</div>
-          <div class="item-org">VIT Chennai</div>
-        </div>
-        <div class="item-year">2024 – 2028 (expected)</div>
-      </div>
-      <div class="stat-row">
-        <div class="stat"><b>9.38</b>CGPA / 10.0</div>
-        <div class="stat"><b>9.72</b>Sem 1 GPA</div>
-      </div>
-      <div class="item-desc">Ranked 2nd of 150 in first year (CSE, CPS), then upgraded to CSE (AI &amp; ML).<br>Class 12 (CBSE, 2024): <span class="hl">92%</span><br>Class 10 (ICSE, 2022): <span class="hl">95.3%</span></div>
-    </div>
-  </section>
-
-  <section id="achievements">
-    <div class="eyebrow">ACHIEVEMENTS</div>
-
-    <div class="achv">
-      <div>
-        <div class="achv-title">AI for Bharat Hackathon (AWS), Top 4</div>
-        <div class="achv-desc">Top 4 of ~500 teams in the student learning track, and a top 36 team across 6 tracks (96k+ developers). Built AKTE.</div>
-      </div>
-      <div class="achv-year">2026</div>
-    </div>
-    <div class="achv">
-      <div>
-        <div class="achv-title">2nd Rank, B.Tech CSE</div>
-        <div class="achv-desc">First year, VIT Chennai (CPS). <span class="hl">₹13,000</span> academic merit award.</div>
-      </div>
-      <div class="achv-year">2025</div>
-    </div>
-    <div class="achv">
-      <div>
-        <div class="achv-title">1st Place, Maths Olympiad</div>
-        <div class="achv-desc">Russian Consulate Mathematics Olympiad. Won a <span class="hl">Dell Inspiron 15</span> laptop.</div>
-      </div>
-      <div class="achv-year">2024</div>
-    </div>
-    <div class="achv">
-      <div>
-        <div class="achv-title">JEE Advanced Qualifier</div>
-        <div class="achv-desc">Top <span class="hl">1.5%</span> of 1.2M+ candidates nationally.</div>
-      </div>
-      <div class="achv-year">2024</div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="eyebrow">SKILLS</div>
-
-    <div class="tool-group">
-      <div class="tool-label">languages</div>
-      <div class="tool-tags">
-        <span class="tag">python</span><span class="tag">rust</span><span class="tag">java</span><span class="tag">c/c++</span><span class="tag">sql</span><span class="tag">r</span><span class="tag">javascript</span><span class="tag">typescript</span><span class="tag">bash</span>
-      </div>
-    </div>
-    <div class="tool-group">
-      <div class="tool-label">frameworks &amp; libraries</div>
-      <div class="tool-tags">
-        <span class="tag">pytorch</span><span class="tag">scikit-learn</span><span class="tag">xgboost</span><span class="tag">hugging face</span><span class="tag">pandas</span><span class="tag">numpy</span><span class="tag">fastapi</span><span class="tag">spring boot</span><span class="tag">axum</span><span class="tag">react</span><span class="tag">three.js</span>
-      </div>
-    </div>
-    <div class="tool-group">
-      <div class="tool-label">cloud &amp; infra</div>
-      <div class="tool-tags">
-        <span class="tag">aws</span><span class="tag">kafka</span><span class="tag">neo4j</span><span class="tag">postgresql</span><span class="tag">redis</span><span class="tag">docker</span><span class="tag">kubernetes</span><span class="tag">terraform</span><span class="tag">jenkins</span><span class="tag">prometheus</span><span class="tag">grafana</span><span class="tag">git</span>
-      </div>
-    </div>
-    <div class="tool-group">
-      <div class="tool-label">ml / ai</div>
-      <div class="tool-tags">
-        <span class="tag">deep learning</span><span class="tag">time-series forecasting</span><span class="tag">llm pipelines</span><span class="tag">graphrag</span><span class="tag">anomaly detection</span><span class="tag">clustering</span><span class="tag">shap</span><span class="tag">mlops</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="leadership">
-    <div class="eyebrow">LEADERSHIP &amp; CLUBS</div>
-
-    <div class="item">
-      <div class="item-head">
-        <div>
-          <div class="item-title">Management Lead</div>
-          <div class="item-org">Entrepreneurship Cell (E-Cell), VIT Chennai</div>
-        </div>
-        <div class="item-year">2025 – 2026</div>
-      </div>
-      <div class="item-desc">Run a 50-member core team and a <span class="hl">200+ member</span> club. Organised 4 large events with 200+ participants each, handling logistics and speakers.</div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="eyebrow">CONTACT</div>
-    <div class="rows">
-      <div class="crow"><span class="k">email</span><a class="v" href="mailto:sanmay1506@gmail.com">sanmay1506@gmail.com</a></div>
-      <div class="crow"><span class="k">phone</span><a class="v" href="tel:+917208540239">+91 7208540239</a></div>
-      <div class="crow"><span class="k">github</span><a class="v" href="https://github.com/SanmayAnand" target="_blank" rel="noopener">github.com/SanmayAnand</a></div>
-      <div class="crow"><span class="k">linkedin</span><a class="v" href="https://www.linkedin.com/in/sanmay-anand-8b687b31b/" target="_blank" rel="noopener">linkedin.com/in/sanmay-anand</a></div>
-      <div class="crow"><span class="k">X</span><a class="v" href="https://x.com/sanmayanand_" target="_blank" rel="noopener">x.com/sanmayanand_</a></div>
-    </div>
-    <div class="about-actions">
-      <button class="pill-btn primary" data-open-resume>View résumé</button>
-    </div>
-  </section>
-
-  <footer>© 2026 Sanmay Anand</footer>
+<!-- Opening -->
+<div class="opening" id="opening">
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="34" height="34"><circle cx="32" cy="37" r="24"/><path d="M32 21 13 14l13-1 6-10 6 10 13 1z"/></svg>
+    <i><b id="loadBar"></b></i>
+  </div>
+  <div class="opening-copy">
+    <p class="opening-name">Sanmay Anand</p>
+    <p class="opening-sub">Machine learning, and the systems it runs on</p>
+  </div>
+  <button class="hold" id="hold"><span>Click and hold</span><i><b id="holdBar"></b></i></button>
+  <button class="skip" id="skip">Skip intro</button>
 </div>
+<div class="slash" id="slash" aria-hidden="true"><i></i><i></i><b></b></div>
+
+<div id="page">
+<header class="nav" id="nav">
+  <a class="nav-name" href="#top">Sanmay</a>
+  <nav id="menu" aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#works">Works</a>
+    <a href="#lab">ML lab</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a href="#game">Game</a>
+  </nav>
+  <button class="btn small" data-open-resume>Résumé</button>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <span class="progress" id="progress"></span>
+</header>
+
+<main>
+  <section class="hero" id="top" data-tone="dark">
+    <canvas id="crystal" aria-hidden="true"></canvas>
+    <div class="hero-copy wrap">
+      <h1 data-slice>Hi, I'm Sanmay.</h1>
+      <p class="lead">I'm a computer science (AI &amp; ML) student at VIT Chennai. I like building ML models and the systems they run on: survey data pipelines at the National Statistical Office, a shared memory layer for AI agents in Rust, and event pipelines on Kafka.</p>
+      <p class="dim">Open to internships. Or just a good conversation about machine learning.</p>
+      <div class="actions">
+        <button class="btn primary" data-open-resume data-magnet>View résumé</button>
+        <a class="btn" href="#works" data-magnet>See the work</a>
+      </div>
+    </div>
+    <p class="hint fine-only">Hold the persimmon. Swipe through anything big.</p>
+  </section>
+
+  <div class="marquee" data-tone="hot" aria-hidden="true"><div id="marquee"><span>Python</span><span>Rust</span><span>PyTorch</span><span>XGBoost</span><span>Kafka</span><span>GraphRAG</span><span>Kubernetes</span><span>Forecasting</span><span>FastAPI</span><span>SHAP</span></div></div>
+
+  <section class="exp pale" id="experience" data-tone="pale">
+    <div class="wrap">
+      <h2 data-slice>Experience</h2>
+      <div class="exp-head">
+        <div>
+          <h3>ML Intern</h3>
+          <p>National Statistical Office (MoSPI), Mumbai</p>
+        </div>
+        <p class="when">May – Jul 2026</p>
+      </div>
+      <div class="figures">
+        <div class="fig big"><b data-count="0.81" data-dp="2">0.81</b><p>R² on a held-out split. Built an ML pipeline on unit-level Household Consumption Expenditure Survey data: merged four household schedules, engineered 40+ features and trained XGBoost models to predict MPCE.</p></div>
+        <div class="fig"><b data-count="35" data-suf="%">35%</b><p>less manual validation, roughly. An anomaly-detection module (Isolation Forest and robust z-scores) flags inconsistent survey records.</p></div>
+        <div class="fig"><b data-count="12">12</b><p>fractile classes of households clustered, with SHAP explaining what drives MPCE to non-technical stakeholders.</p></div>
+      </div>
+      <p class="exp-foot">Packaged it as a config-driven Python tool with automated reports, checked against official NSS estimates.</p>
+      <ul class="tags"><li>python</li><li>pandas</li><li>scikit-learn</li><li>xgboost</li><li>shap</li></ul>
+    </div>
+  </section>
+
+  <section class="works" id="works" data-tone="dark">
+    <div class="wrap">
+      <h2 data-slice>Works</h2>
+
+      <div class="stack">
+        <article class="card kaki" id="p-baid" data-doc data-tone="hot"><div class="card-in">
+          <div class="card-text">
+            <div class="card-top"><h3><a href="https://github.com/froth-labs/BAiD" target="_blank" rel="noopener">BAiD</a></h3><span>2026</span></div>
+            <p class="desc">Shared memory layer for teams of AI agents, built at Froth Labs. It sits between the agents and their existing stores (Neo4j, S3), caches recalls in RAM, and catches lost updates when one agent writes over another's newer work. Cut lost updates from 64 to <strong>2</strong> in a 5-agent benchmark. Rust, 12 crates, 275 tests.</p>
+            <ul class="tags"><li>rust</li><li>axum</li><li>tokio</li><li>neo4j</li><li>s3</li><li>prometheus</li></ul>
+            <p class="links"><a href="https://github.com/froth-labs/BAiD" target="_blank" rel="noopener">GitHub</a><a href="https://frothlabs.in/" target="_blank" rel="noopener">Website</a></p>
+          </div>
+          <div class="toy toy-baid" id="toyBaid">
+            <p class="toy-num"><b id="baidN">64</b> lost updates</p>
+            <div class="cells" id="cells" aria-hidden="true"></div>
+            <button class="btn ink" id="baidBtn" aria-pressed="false">Turn BAiD on</button>
+          </div>
+        </div></article>
+
+        <article class="card melon" id="p-avents" data-doc data-tone="hot"><div class="card-in">
+          <div class="card-text">
+            <div class="card-top"><h3><a href="https://github.com/SanmayAnand/Avents" target="_blank" rel="noopener">Avents</a></h3><span>2026</span></div>
+            <p class="desc">Event processing platform on Kafka. A Spring Boot service validates and normalises incoming events and an archiver writes them to S3. Alongside it run anomaly detection, a Temporal Fusion Transformer that forecasts the platform's own metrics (alerts <strong>10+ min</strong> before a breach), and GraphRAG root-cause analysis with Neo4j and a local Llama 3.2. Deployed on EKS with Terraform and Jenkins.</p>
+            <ul class="tags"><li>java</li><li>spring boot</li><li>kafka</li><li>fastapi</li><li>pytorch</li><li>neo4j</li><li>kubernetes</li></ul>
+            <p class="links"><a href="https://github.com/SanmayAnand/Avents" target="_blank" rel="noopener">GitHub</a></p>
+          </div>
+          <div class="toy toy-avents">
+            <p class="toy-num" id="avMsg" aria-live="off">All quiet</p>
+            <svg id="avSvg" viewBox="0 0 400 220" role="img" aria-label="Illustration: a forecast line crosses the limit before the real metric does">
+              <line x1="0" x2="400" y1="62" y2="62" class="limit"/><text x="4" y="52">limit</text>
+              <path id="avFore" class="fore"/><path id="avReal" class="real"/><circle id="avDot" r="7"/>
+            </svg>
+            <label class="scrub"><span>Drag through time (illustration)</span><input type="range" id="avRange" min="0" max="100" value="38"></label>
+          </div>
+        </div></article>
+
+        <article class="card lime" id="p-akte" data-doc data-tone="hot"><div class="card-in">
+          <div class="card-text">
+            <div class="card-top"><h3><a href="https://github.com/SanmayAnand/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation" target="_blank" rel="noopener">AKTE</a></h3><span>2026</span></div>
+            <p class="desc">Adaptive Knowledge &amp; Teaching Engine. Turns an uploaded PDF into personalised study material through a 2-phase LLM pipeline on Amazon Bedrock, plus a 3D learning game in Three.js with quizzes and flashcards built from the student's own document. <strong>Top 4 of ~500 teams</strong> at the AWS AI for Bharat Hackathon.</p>
+            <ul class="tags"><li>react</li><li>aws bedrock</li><li>lambda</li><li>dynamodb</li><li>three.js</li></ul>
+            <p class="links"><a href="https://github.com/SanmayAnand/AKTE-Adaptive-AI-for-Personalized-Knowledge-Transformation" target="_blank" rel="noopener">GitHub</a></p>
+          </div>
+          <div class="toy toy-akte">
+            <button class="flash" id="flash"><span class="flash-in" id="flashIn"><span class="f" id="flashQ">What does a student upload?</span><span class="b" id="flashA">Any PDF they need to learn.</span></span></button>
+            <p class="toy-cap">Flashcard <span id="flashN">1</span> of 3. Click to flip.</p>
+          </div>
+        </div></article>
+
+        <article class="card mango" id="p-rag" data-doc data-tone="hot"><div class="card-in">
+          <div class="card-text">
+            <div class="card-top"><h3><a href="https://github.com/SanmayAnand/RAG-Search-Engine" target="_blank" rel="noopener">RAG search engine</a></h3><span>2026</span></div>
+            <p class="desc">Movie search engine built up from keyword matching to semantic search: an inverted index with Porter stemming, then TF-IDF, then BM25 ranking, then cosine similarity over <strong>384-dimensional</strong> MiniLM embeddings. It covers the retrieval half of RAG so far; chunking is next, then answer generation.</p>
+            <ul class="tags"><li>python</li><li>nltk</li><li>numpy</li><li>sentence-transformers</li><li>pytorch</li></ul>
+            <p class="links"><a href="https://github.com/SanmayAnand/RAG-Search-Engine" target="_blank" rel="noopener">GitHub</a></p>
+          </div>
+          <div class="toy toy-rag">
+            <label for="q">Search my projects with the same BM25</label>
+            <input id="q" type="search" value="llm pipelines in python" autocomplete="off" spellcheck="false">
+            <ol id="hits"></ol>
+            <p class="toy-cap" id="ragCap">k1 = 1.5, b = 0.75, running in your browser</p>
+          </div>
+        </div></article>
+      </div>
+
+      <div class="more">
+        <article data-doc id="p-review">
+          <h3><a href="https://github.com/SanmayAnand/Code-Reviewer" target="_blank" rel="noopener">Code reviewer</a></h3>
+          <p class="desc">Web app that reviews Python and Java code for code smells and technical debt. A static pass (Python ast, javalang) measures complexity, nesting, coupling and method length, then an LLM uses those metrics to find semantic issues and suggest a named refactoring for each. Falls back to static-only results when no LLM is available.</p>
+          <ul class="tags"><li>python</li><li>fastapi</li><li>react</li><li>sqlite</li><li>llms</li></ul><span class="when">2026</span>
+        </article>
+        <article data-doc id="p-rr9">
+          <h3><a href="https://github.com/SanmayAnand/RR9-imputation-audit" target="_blank" rel="noopener">RR-9 imputation audit</a></h3>
+          <p class="desc">Re-ran the validation of a published imputation framework for sparse space biology data (NASA RR-9 mission) as part of the NASA OSDR AI/ML working group. Found that the test animals were inside every training set; with them excluded, the reported <strong>1.00</strong> accuracy drops to 0.65–0.78 for random forests.</p>
+          <ul class="tags"><li>python</li><li>scikit-learn</li><li>jupyter</li><li>imputation</li></ul><span class="when">2026</span>
+        </article>
+        <article data-doc id="p-vault">
+          <h3><a href="https://github.com/SanmayAnand/vault-api" target="_blank" rel="noopener">Vault</a></h3>
+          <p class="desc">Computer-vision app that recognises trading cards from a photo of a binder page, with condition grading and live pricing across 35,000+ cards.</p>
+          <ul class="tags"><li>react native</li><li>fastapi</li><li>pytorch</li><li>yolov8</li></ul><span class="when">2026</span>
+        </article>
+        <article data-doc id="p-fuse">
+          <h3><a href="https://github.com/SanmayAnand/Fuse-FileSystem-OS" target="_blank" rel="noopener">FUSE filesystem</a></h3>
+          <p class="desc">Encrypted, role-based filesystem written from scratch in C. AES-256-GCM encryption, 10 VFS operations, under 10% overhead vs. native ext4.</p>
+          <ul class="tags"><li>c</li><li>fuse</li><li>openssl</li><li>aws s3</li></ul><span class="when">2025</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab pale" id="lab" data-tone="pale">
+    <div class="wrap lab-grid">
+      <div class="lab-text">
+        <h2 data-slice>Train a model</h2>
+        <p class="lead">This is a real neural network, learning in your browser right now. Paint fruit onto the board and watch it redraw the line between persimmons and limes.</p>
+        <div class="seg" role="group" aria-label="Fruit to paint">
+          <button id="cls1" aria-pressed="true"><i class="dot k"></i>Persimmon</button>
+          <button id="cls0" aria-pressed="false"><i class="dot l"></i>Lime</button>
+        </div>
+        <div class="seg" role="group" aria-label="Example data">
+          <button data-set="spiral">Spiral</button><button data-set="ring">Ring</button><button data-set="xor">Checkers</button><button data-set="clear">Clear</button>
+        </div>
+        <dl class="readout">
+          <div><dt>Accuracy</dt><dd id="mlAcc">–</dd></div>
+          <div><dt>Loss</dt><dd id="mlLoss">–</dd></div>
+          <div><dt>Epoch</dt><dd id="mlEpoch">0</dd></div>
+        </dl>
+        <p class="note">Two hidden layers of 16 tanh units, trained with Adam. Accuracy is on the points you see, so it is training accuracy. No libraries.</p>
+      </div>
+      <div class="board"><canvas id="labCanvas" aria-label="Paint training points here"></canvas></div>
+    </div>
+  </section>
+
+  <section class="edu" id="education" data-tone="dark">
+    <div class="wrap">
+      <h2 data-slice>Education</h2>
+      <div class="edu-grid">
+        <div>
+          <h3>B.Tech, Computer Science (AI &amp; ML)</h3>
+          <p class="dim">VIT Chennai, 2024 – 2028 (expected)</p>
+          <p>Ranked 2nd of 150 in first year (CSE, CPS), then upgraded to CSE (AI &amp; ML).</p>
+          <p>Class 12 (CBSE, 2024): <strong>92%</strong><br>Class 10 (ICSE, 2022): <strong>95.3%</strong></p>
+        </div>
+        <div class="gpa"><b data-count="9.38" data-dp="2">9.38</b><p>CGPA out of 10. Sem 1 GPA was 9.72.</p></div>
+      </div>
+
+      <h2 id="achievements" data-slice>Achievements</h2>
+      <ul class="wins">
+        <li><b>Top 4</b><div><h3>AI for Bharat Hackathon (AWS)</h3><p>Top 4 of ~500 teams in the student learning track, and a top 36 team across 6 tracks (96k+ developers). Built AKTE.</p></div><span>2026</span></li>
+        <li><b>2nd</b><div><h3>Rank, B.Tech CSE</h3><p>First year, VIT Chennai (CPS). ₹13,000 academic merit award.</p></div><span>2025</span></li>
+        <li><b>1st</b><div><h3>Maths Olympiad</h3><p>Russian Consulate Mathematics Olympiad. Won a Dell Inspiron 15 laptop.</p></div><span>2024</span></li>
+        <li><b>Top 1.5%</b><div><h3>JEE Advanced qualifier</h3><p>Of 1.2M+ candidates nationally.</p></div><span>2024</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="skills pale" id="skills" data-tone="pale">
+    <div class="wrap">
+      <h2 data-slice>Skills</h2>
+      <div class="pills" id="pills">
+        <div><h3>Languages</h3><ul><li>python</li><li>rust</li><li>java</li><li>c/c++</li><li>sql</li><li>r</li><li>javascript</li><li>typescript</li><li>bash</li></ul></div>
+        <div><h3>ML and AI</h3><ul><li>deep learning</li><li>time-series forecasting</li><li>llm pipelines</li><li>graphrag</li><li>anomaly detection</li><li>clustering</li><li>shap</li><li>mlops</li></ul></div>
+        <div><h3>Frameworks and libraries</h3><ul><li>pytorch</li><li>scikit-learn</li><li>xgboost</li><li>hugging face</li><li>pandas</li><li>numpy</li><li>fastapi</li><li>spring boot</li><li>axum</li><li>react</li><li>three.js</li></ul></div>
+        <div><h3>Cloud and infra</h3><ul><li>aws</li><li>kafka</li><li>neo4j</li><li>postgresql</li><li>redis</li><li>docker</li><li>kubernetes</li><li>terraform</li><li>jenkins</li><li>prometheus</li><li>grafana</li><li>git</li></ul></div>
+      </div>
+      <div class="lead-row" id="leadership">
+        <h2 data-slice>Leadership</h2>
+        <div><h3>Management Lead</h3><p>Entrepreneurship Cell (E-Cell), VIT Chennai, 2025 – 2026</p>
+        <p>Run a 50-member core team and a <strong>200+ member</strong> club. Organised 4 large events with 200+ participants each, handling logistics and speakers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" data-tone="hot">
+    <div class="wrap">
+      <h2 class="huge" data-slice>Let's talk.</h2>
+      <div class="mail"><a href="mailto:sanmay1506@gmail.com">sanmay1506@gmail.com</a><button class="btn ink small" id="copy">Copy</button></div>
+      <ul class="rows">
+        <li><a href="tel:+917208540239">+91 7208540239</a></li>
+        <li><a href="https://github.com/SanmayAnand" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sanmay-anand-8b687b31b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://x.com/sanmayanand_" target="_blank" rel="noopener">X</a></li>
+        <li><button data-open-resume>Résumé</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="game" id="game" data-tone="game" aria-label="Fruit slicing game">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0d2b"/><stop offset=".65" stop-color="#7a1f45"/><stop offset="1" stop-color="#d6443a"/></linearGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb45c"/><stop offset="1" stop-color="#ff5b22"/></linearGradient></defs>
+      <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+      <circle cx="800" cy="520" r="250" fill="url(#sun)"/>
+      <path fill="#a02c49" d="M0 700c160-60 260-150 420-130s210 90 360 100 260-140 430-120 250 90 390 80v270H0z"/>
+      <path fill="#5d1a3c" d="M0 780c200-20 300-110 480-90s250 80 420 70 260-90 420-70 180 60 280 50v160H0z"/>
+      <path fill="#260c22" d="M0 860c260-50 420-60 700-40s600-40 900 0v80H0z"/>
+      <g fill="none" stroke="#1b0818" stroke-linecap="round"><path stroke-width="20" d="M-20 90c150-10 260 30 400 100"/><path stroke-width="10" d="M190 105c50-50 100-60 160-62M300 150c30 40 40 60 44 100"/><path stroke-width="16" d="M1620 40c-120 20-210 70-300 150"/><path stroke-width="8" d="M1440 95c-50-20-100-20-140-6"/></g>
+      <g fill="#ff7a2f"><ellipse cx="346" cy="292" rx="42" ry="37"/><ellipse cx="392" cy="232" rx="38" ry="33"/><ellipse cx="1312" cy="232" rx="42" ry="37"/><ellipse cx="1296" cy="124" rx="32" ry="28"/></g>
+      <g fill="#8fae3a"><path d="m346 266-30-8 20-6 10-14 10 14 20 6z"/><path d="m392 208-26-8 18-5 8-12 8 12 18 5z"/><path d="m1312 206-30-8 20-6 10-14 10 14 20 6z"/><path d="m1296 104-22-7 15-4 7-10 7 10 15 4z"/></g>
+    </svg>
+    <canvas id="gameCanvas"></canvas>
+    <div class="hud" id="hud"><div><b id="score">0</b><span>best <i id="best">0</i></span></div><div class="lives" id="lives" aria-label="Lives"><i></i><i></i><i></i></div><button class="btn small" id="quit">Quit</button></div>
+    <div class="panel" id="panel">
+      <h2 id="gTitle">One last thing</h2>
+      <p id="gText">Slice the persimmon to start. Three misses ends it, and leave the bombs alone.</p>
+      <div class="actions"><button class="btn primary" id="play">Play</button><a class="btn" id="gMail" href="#contact" hidden>Get in touch</a></div>
+    </div>
+    <button class="btn small sound" id="sound" aria-pressed="true">Sound on</button>
+    <footer>© 2026 Sanmay Anand</footer>
+  </section>
+</main>
+</div>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><svg width="30" height="46" viewBox="0 0 30 46"><path d="M15 1C20 11 24 20 24 30l-6 3v11h-6V33l-6-3C6 20 10 11 15 1z"/><path class="edge" d="M15 1v32"/></svg></div>
+<div class="cursor-label" id="cursorLabel" aria-hidden="true"></div>
 
 <div class="modal-overlay" id="resumeOverlay" role="dialog" aria-modal="true" aria-label="Résumé">
   <div class="modal">
     <div class="modal-head">
       <span>Sanmay_Anand_Resume.pdf</span>
       <div class="modal-actions">
-        <a class="pill-btn" href="Sanmay_Anand_Resume.pdf" target="_blank" rel="noopener">Open</a>
-        <a class="pill-btn" href="Sanmay_Anand_Resume.pdf" download="Sanmay_Anand_Resume.pdf">Download</a>
-        <button class="modal-close" id="resumeClose" aria-label="close">×</button>
+        <a class="btn small" href="Sanmay_Anand_Resume.pdf" target="_blank" rel="noopener">Open</a>
+        <a class="btn small" href="Sanmay_Anand_Resume.pdf" download="Sanmay_Anand_Resume.pdf">Download</a>
+        <button class="btn small" id="resumeClose">Close</button>
       </div>
     </div>
-    <div class="modal-body">
-      <iframe id="resumeFrame" title="Resume preview"></iframe>
-    </div>
+    <div class="modal-body"><iframe id="resumeFrame" title="Résumé preview"></iframe></div>
   </div>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const overlay = document.getElementById('resumeOverlay');
-  const frame = document.getElementById('resumeFrame');
-  let loaded = false;
-
-  function openModal(){
-    if(!loaded){ frame.src = 'Sanmay_Anand_Resume.pdf#view=FitH'; loaded = true; }
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal(){
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('[data-open-resume]').forEach(el => el.addEventListener('click', openModal));
-  document.getElementById('resumeClose').addEventListener('click', closeModal);
-  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
-  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
-});
-</script>
-
 </body>
 </html>
